@@ -43,3 +43,14 @@ unusual input. Each one was reproduced with a failing test before it was fixed.
 - **Cause:** the error message added for errors 1 and 3 was one character over the
   limit.
 - **Fix:** ran `ruff format`, which split the line.
+
+## 5. First CI run failed: workflow file damaged when pasted
+
+- **Found with:** the first run of the CI workflow on GitHub
+- **Error:** the run failed because `ci.yml` on GitHub was not the same as the
+  original file. The `- ` list markers and a `#` were missing.
+- **Cause:** those characters were lost when the file was pasted into the GitHub web
+  editor. In YAML, `- ` starts each item of a list (here, the workflow steps) and `#`
+  starts a comment, so the structure of the file was broken.
+- **Fix:** pasted the file again from the code block. The workflow then passed. The
+  original `ci.yml` did not need any change.
