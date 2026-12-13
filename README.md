@@ -6,6 +6,8 @@ when the data is not valid, so it can stop an automated pipeline.
 
 All the data in `sample_data/` is dummy data.
 
+Project presentation: [presentation.pptx](presentation.pptx)
+
 ## Key features
 
 | Rule | What it checks |
@@ -32,7 +34,7 @@ Exit codes:
 
 ```text
 data-quality-validator/
-├── .github/workflows/ci.yml     # CI pipeline
+├── .github/workflows/ci.yml     # CI/CD pipeline
 ├── config/rules.yaml            # Validation rules
 ├── sample_data/
 │   ├── valid.csv                # Passes every check
@@ -47,6 +49,7 @@ data-quality-validator/
 │   └── test_cli.py              # Tests for exit codes, reports and bad input
 ├── DEBUG_LOG.md                 # Errors found and how they were fixed
 ├── pyproject.toml               # Package, pytest and ruff settings
+├── presentation.pptx            # Project presentation
 └── requirements.txt             # Dependencies
 ```
 
@@ -148,10 +151,14 @@ ruff format --check .
 There are 59 tests. They cover passing and failing cases for each rule, the exit
 codes, the saved report, and wrong config or CSV files.
 
-## CI pipeline
+## CI/CD pipeline
 
-The GitHub Actions workflow in `.github/workflows/ci.yml` runs on every push and pull
-request, on Ubuntu with Python 3.13. The steps are:
+The GitHub Actions workflow in `.github/workflows/ci.yml` has two jobs. Both use Ubuntu
+and Python 3.13.
+
+### CI: the `test` job
+
+It runs on every push and pull request. The steps are:
 
 1. Check out the code.
 2. Set up Python, with a cache for pip downloads.
@@ -162,6 +169,33 @@ request, on Ubuntu with Python 3.13. The steps are:
    This proves that the tool really detects bad data.
 7. Upload the Markdown reports as an artifact called `data-quality-reports`. This step
    runs even if an earlier one failed.
+
+### CD: the `release` job
+
+It runs only for tags that start with `v`, and only if the `test` job passed. The steps
+are:
+
+1. Check that the tag matches the version in `pyproject.toml`. For example, version
+   `1.0.0` needs the tag `v1.0.0`. If they are different, the job fails.
+2. Build the package: a wheel (`.whl`) and a source archive (`.tar.gz`).
+3. Attach both files to the GitHub Release of that tag. If the release does not exist
+   yet, the job creates it.
+
+This is the only job with permission to write to the repository. The package is
+published on GitHub Releases only, not on PyPI.
+
+### How to publish a version
+
+1. Set the new `version` in `pyproject.toml`, upload the change to the main branch and
+   wait for CI to pass.
+2. On the GitHub page of the repository, open **Releases** and choose
+   **Draft a new release**.
+3. Create a new tag with a `v` and the same version, for example `v1.0.0`, with the
+   main branch as its target.
+4. Add a title and choose **Publish release**. This creates the tag, which starts the
+   workflow.
+5. When the workflow finishes, check that the `.whl` and `.tar.gz` files are in the
+   release. GitHub also adds its own "Source code" files to every release.
 
 ## How the LLM agent was used
 
@@ -185,6 +219,10 @@ Summary of the core prompts:
    each step.
 4. **Document the project.** Add the CI error to `DEBUG_LOG.md` and write this README,
    stating only things that really happened.
+5. **Add CD.** Add a release job that runs only on `v` tags after the tests pass, checks
+   the version, builds the package and attaches it to a GitHub Release, whether or not
+   the release already exists. Only that job can write to the repository. Set the
+   version to 1.0.0 and update this README.
 
 ## Problem-solving process
 
