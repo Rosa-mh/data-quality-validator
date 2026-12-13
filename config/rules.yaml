@@ -1,0 +1,26 @@
+# Every section is optional: leave one out to skip that check.
+
+# Columns that must exist in the CSV.
+required_columns: [order_id, customer, quantity, price, order_date]
+
+# Supported types: string, integer, float, boolean (true/false), date (YYYY-MM-DD).
+data_types:
+  order_id: integer
+  customer: string
+  quantity: integer
+  price: float
+  order_date: date
+
+# Columns that must not contain empty cells.
+not_null: [order_id, customer, price]
+
+# Remove "subset" to compare whole rows instead of specific columns.
+duplicates:
+  check: true
+  subset: [order_id]
+
+# Inclusive limits. Use min, max or both.
+# Also list these columns in data_types, which is what catches non-numeric values.
+ranges:
+  quantity: {min: 1, max: 100}
+  price: {min: 0}

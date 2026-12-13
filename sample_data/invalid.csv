@@ -1,0 +1,8 @@
+order_id,customer,quantity,price
+2001,Customer A,2,19.99
+2002,,1,5.50
+2003,Customer C,abc,12.00
+2003,Customer D,3,8.25
+2005,Customer E,500,30.00
+2006,Customer F,4,-7.00
+2007,Customer G,1,

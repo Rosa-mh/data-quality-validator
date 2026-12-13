@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-quality-validator"
+version = "0.1.0"
+description = "Validate a CSV file against rules defined in a YAML config"
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.2", "PyYAML>=6.0"]
+
+[project.scripts]
+data-quality-validator = "data_quality_validator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+# E/W: style, F: likely bugs, I: import order, UP: modern syntax, B: common pitfalls
+select = ["E", "W", "F", "I", "UP", "B"]

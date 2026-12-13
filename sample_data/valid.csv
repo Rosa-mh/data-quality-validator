@@ -1,0 +1,6 @@
+order_id,customer,quantity,price,order_date
+1001,Customer A,2,19.99,2026-01-05
+1002,Customer B,1,5.50,2026-01-06
+1003,Customer C,10,120.00,2026-01-06
+1004,Customer D,100,0.99,2026-01-07
+1005,Customer E,,45.00,2026-01-08

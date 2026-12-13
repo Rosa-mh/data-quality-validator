@@ -1,0 +1,10 @@
+# Runtime
+pandas>=2.2
+PyYAML>=6.0
+
+# Development
+pytest>=8.0
+ruff>=0.6
+
+# Install this project itself in editable mode
+-e .
